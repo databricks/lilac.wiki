@@ -1,3 +1,20 @@
+#### pyenv install not working on M1
+
+If your pyenv does not work on M1 machines after installing xcode, you may need to reinstall xcode command line tools. [Stack Overflow Link](https://stackoverflow.com/questions/65778888/pyenv-configure-error-c-compiler-cannot-create-executables)
+
+#### No module named `_lzma`
+
+Follow instructions from [pyenv](https://github.com/pyenv/pyenv/wiki#suggested-build-environment):
+
+- Uninstall python via `pyenv uninstall`
+- Run `brew install openssl readline sqlite3 xz zlib tcl-tk`
+- Reinstall python via `pyenv install`
+
+```sh
+$ sudo rm -rf /Library/Developer/CommandLineTools
+$ xcode-select --install
+```
+
 #### Too many open files on MacOS
 
 When downloading and pre-processing TFDS datasets, you might get `too many open files`
